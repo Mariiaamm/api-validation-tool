@@ -1,0 +1,22 @@
+#core
+fastapi
+uvicorn
+requests
+pydantic
+python-dotenv
+jsonschema
+PyYAML
+#database
+sqlalchemy
+#reporting
+jinja2
+#logging
+loguru
+#testing
+pytest
+pytest-cov
+httpx
+#code quality
+black
+ruff
+mypy
