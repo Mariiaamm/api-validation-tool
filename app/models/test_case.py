@@ -1,8 +1,9 @@
 from typing import Any
 from pydantic import BaseModel, Field
+from app.infra.http.methods import HttpMethod
 
 class RequestModel(BaseModel):
-    method: str = Field(..., description="HTTP method for the request")
+    method: HttpMethod
     url: str = Field(..., description="URL for the request")
 
     headers: dict[str, str] = Field(default_factory=dict, description="Headers for the request")
