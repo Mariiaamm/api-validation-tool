@@ -8,4 +8,7 @@ class ResponseTimeValidator(BaseValidator):
             return ValidationResult(validator="Response Time", passed=True, message = "No response time limit configured")
         passed = (response.response_time_ms <= expected_response.max_response_time_ms)
 
-        return ValidationResult(validator="Response Time", passed=True, message= (f"{response.response_time_ms} ms " f"{expected_response.max_response_time_ms} ms"))
+        return ValidationResult(validator="Response Time", passed=passed, message= (
+    f"Response time: {response.response_time_ms} ms "
+    f"(maximum allowed: {expected_response.max_response_time_ms} ms)"
+))

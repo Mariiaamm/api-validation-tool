@@ -11,6 +11,7 @@ def test_status_validator_fails(
         expected_response,
         response
 ):
+    response.status_code = 404
     result = status_validator.validate(expected_response, response)
     assert result.passed is False
 
@@ -19,5 +20,6 @@ def test_status_validator_message(
         expected_response,
         response
 ):
+    response.status_code = 404
     result = status_validator.validate(expected_response, response)
     assert result.message == "Expected 200, received 404"

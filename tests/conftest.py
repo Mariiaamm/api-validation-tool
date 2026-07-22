@@ -1,6 +1,6 @@
 import pytest
 
-from app.models.test_case import ExpectedResponse
+from app.models.test_case import (TestCase, RequestModel, ExpectedResponse)
 from app.models.test_result import ResponseModel
 
 from app.validators.headers_validator import HeadersValidator
@@ -8,6 +8,41 @@ from app.validators.json_validator import JsonValidator
 from app.validators.permission_validator import PermissionsValidator
 from app.validators.response_time_validator import ResponseTimeValidator
 from app.validators.status_validator import StatusCodeValidator
+
+from app.infra.http.methods import HttpMethod
+
+"""Test Runner"""
+@pytest.fixture
+def json_placeholder_test_case():
+    testcase = TestCase(id="JSON_001", 
+                        name="Get Existing Post",
+                        description="Validate GET post endpoint",
+                        request=RequestModel(
+                            method=HttpMethod.GET,
+                            url="https://jsonplaceholder.typicode.com/posts/1",
+                            headers={},
+                            query_params={},
+                            body=None,
+                            timeout=5
+                        ),
+                        expected_response=ExpectedResponse(
+                            status_code=200,
+                            headers={
+                                "Content-Type": "application/json; charset=utf-8"
+                            },
+                            json_schema={
+                                "type": "object",
+                                "required": [
+                                    "id",
+                                    "title",
+                                    "body"
+                                ]
+                            },
+                            max_response_time_ms=3000,
+                        ),
+                        tags=[],
+                        )
+    return testcase
 
 """Expected Response"""
 @pytest.fixture
@@ -34,7 +69,7 @@ def expected_response():
 
 """Actual Response"""
 @pytest.fixture
-def actual_response():
+def response():
     return ResponseModel(
         status_code=200,
         headers={"Content-Type": "application/json"},
@@ -48,24 +83,24 @@ def actual_response():
 """Validators"""
 @pytest.fixture
 def headers_validator():
-    return HeadersValidator
+    return HeadersValidator()
 
 @pytest.fixture
 def json_validator():
-    return JsonValidator
+    return JsonValidator()
 
 
 @pytest.fixture
 def permissions_validator():
-    return PermissionsValidator
+    return PermissionsValidator()
 
 
 @pytest.fixture
 def response_time_validator():
-    return ResponseTimeValidator
+    return ResponseTimeValidator()
 
 
 @pytest.fixture
 def status_validator():
-    return StatusCodeValidator
+    return StatusCodeValidator()
 
