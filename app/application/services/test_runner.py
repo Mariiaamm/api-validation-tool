@@ -7,6 +7,10 @@ from app.validators.permission_validator import PermissionsValidator
 from app.validators.response_time_validator import ResponseTimeValidator
 from app.validators.status_validator import StatusCodeValidator
 
+from app.core.logging.logging import get_logger
+
+logger = get_logger(__name__)
+
 class TestRunner:
     def __init__(self):
         self.client = HttpClient()
@@ -19,21 +23,55 @@ class TestRunner:
 
         ]
 
+        logger.info(
+            f"TestRunner initialized with {len(self.validators)} validators"
+        )
+
     def execute(self, test_case: TestCase) -> TestResult:
+        logger.info(
+            f"Starting test execution: {test_case.name} "
+            f"(id={test_case.id})"
+        )
+
         response = self.client.send(
             test_case.request
         )
+        logger.info(
+            f"Received response: "
+            f"status={response.status_code}, "
+            f"time={response.response_time_ms}ms"
+        )
 
-        validation_result = [validator.validate(expected_response=test_case.expected_response,response=response,)
-                                for validator in self.validators]
+        validation_result = []
 
         for validator in self.validators:
+            validator_name = validator.__class__.__name__
+
+            logger.info(
+                f"Running validator: {validator_name}"
+            )
             result = validator.validate(expected_response = test_case.expected_response, response=response)
             validation_result.append(result)
 
         passed = all(result.passed
                      for result in validation_result
                      )
+        logger.info(
+            f"Test completed: "
+            f"{'PASSED' if passed else 'FAILED'}"
+        )
+
+        failed_validations = [
+            result.validator
+            for result in validation_result
+            if not result.passed
+        ]
+
+        logger.info(
+            f"Validation summary: "
+            f"{len(validation_result)} executed, "
+            f"{len(failed_validations)} failed"
+        )
 
         return TestResult(
             test_id=test_case.id, 
@@ -42,3 +80,4 @@ class TestRunner:
             response=response,
             validations=validation_result
         )
+    
