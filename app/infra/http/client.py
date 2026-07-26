@@ -7,6 +7,8 @@ from app.models.test_result import ResponseModel
 
 from app.core.logging.logging import get_logger
 
+from app.core.exceptions.http_exceptions import HttpRequestError, ResponseParsingError
+
 logger = get_logger(__name__)
 
 class HttpClient:
@@ -31,11 +33,13 @@ class HttpClient:
 
             logger.error(
                 f"HTTP request failed: "
-                f"{request.method.value} {request.url} | {error}"
+                f"{request.method.value} {request.url}"
             )
 
-            raise
-
+            raise HttpRequestError(
+                message=str(error),
+                url=request.url
+            )
 
         response_time_ms = int(
             response.elapsed.total_seconds() * 1000
