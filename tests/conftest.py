@@ -1,7 +1,7 @@
 import pytest
 
 from app.models.test_case import (TestCase, RequestModel, ExpectedResponse)
-from app.models.test_result import ResponseModel
+from app.models.test_result import (ResponseModel, ValidationResult, TestResult)
 
 from app.validators.headers_validator import HeadersValidator
 from app.validators.json_validator import JsonValidator
@@ -10,6 +10,54 @@ from app.validators.response_time_validator import ResponseTimeValidator
 from app.validators.status_validator import StatusCodeValidator
 
 from app.infra.http.methods import HttpMethod
+
+"""Test Result for report"""
+@pytest.fixture
+def test_result():
+    validations = [
+        ValidationResult(
+                        validator="Status Code",
+                        passed=True,
+                        message="OK"
+        ),
+        ValidationResult(
+                        validator="JSON",
+                        passed=True,
+                        message="OK"
+                ),
+        ValidationResult(
+                        validator="Headers",
+                        passed=True,
+                        message="OK"
+                ),
+        ValidationResult(
+                        validator="Permissions",
+                        passed=True,
+                        message="OK"
+                ),
+        ValidationResult(
+                        validator="Response Time",
+                        passed=True,
+                        message="OK"
+                ),
+    ]
+
+    response = ResponseModel(
+        status_code=200,
+        headers={},
+        body={},
+        response_time_ms=350
+    )
+
+    result = TestResult(
+        test_id="TEST_001",
+        test_name="Get Post",
+        passed=True,
+        response=response,
+        validations=validations
+    )
+
+    return result
 
 """Test Runner"""
 @pytest.fixture
