@@ -22,6 +22,7 @@ The project demonstrates clean architecture principles, automated testing practi
 - Integration tests for HTTP client and test runner
 - Custom exception handling
 - Domain-specific error reporting
+- Report Service
 
 ## Architecture
 
