@@ -7,14 +7,15 @@ def test_http_client_get_request():
     client = HttpClient()
     request = RequestModel(
         method=HttpMethod.GET,
-        url="https://jsonplaceholder.typicode.com/posts/1",
+        environment = "jsonplaceholder",
+        endpoint = "/posts/1",
         headers={},
         query_params={},
         body=None,
         timeout=5
     )
 
-    response = client.send(request)
+    response = client.send(request, "https://jsonplaceholder.typicode.com/posts/1")
 
     assert response.status_code == 200
     assert response.body["id"] == 1

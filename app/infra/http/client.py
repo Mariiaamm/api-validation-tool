@@ -12,17 +12,17 @@ from app.core.exceptions.http_exceptions import HttpRequestError, ResponseParsin
 logger = get_logger(__name__)
 
 class HttpClient:
-    def send(self, request: RequestModel) -> ResponseModel:
+    def send(self, request: RequestModel, url:str) -> ResponseModel:
 
         logger.info(
             f"Sending HTTP request: "
-            f"{request.method.value} {request.url}"
+            f"{request.method.value} {url}"
         )
 
         try:
             response = requests.request(
                 method=request.method.value,
-                url=request.url,
+                url=url,
                 headers=request.headers,
                 params=request.query_params,
                 json=request.body,
@@ -33,12 +33,12 @@ class HttpClient:
 
             logger.error(
                 f"HTTP request failed: "
-                f"{request.method.value} {request.url}"
+                f"{request.method.value} {url}"
             )
 
             raise HttpRequestError(
                 message=str(error),
-                url=request.url
+                url=url
             )
 
         response_time_ms = int(

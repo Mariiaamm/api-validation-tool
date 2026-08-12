@@ -6,6 +6,7 @@ from app.validators.json_validator import JsonValidator
 from app.validators.permission_validator import PermissionsValidator
 from app.validators.response_time_validator import ResponseTimeValidator
 from app.validators.status_validator import StatusCodeValidator
+from app.application.services.environment_service import EnvironmentService
 
 from app.core.logging.logging import get_logger
 
@@ -14,6 +15,7 @@ logger = get_logger(__name__)
 class TestRunner:
     def __init__(self):
         self.client = HttpClient()
+        self.environment_service = EnvironmentService()
         self.validators = [
             HeadersValidator(),
             JsonValidator(),
@@ -33,8 +35,14 @@ class TestRunner:
             f"(id={test_case.id})"
         )
 
+        url = self.environment_service.build_url(test_case.request.environment, test_case.request.endpoint)
+        logger.info(
+        f"Resolved URL: {url}"
+                    )
+        
         response = self.client.send(
-            test_case.request
+            test_case.request, 
+            url
         )
         logger.info(
             f"Received response: "

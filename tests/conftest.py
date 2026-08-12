@@ -74,7 +74,8 @@ def json_placeholder_test_case():
                         description="Validate GET post endpoint",
                         request=RequestModel(
                             method=HttpMethod.GET,
-                            url="https://jsonplaceholder.typicode.com/posts/1",
+                            environment="jsonplaceholder",
+                            endpoint="/posts/1",
                             headers={},
                             query_params={},
                             body=None,

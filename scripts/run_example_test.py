@@ -10,11 +10,15 @@ test_case = TestCase(
     id = "JSON_Placeholder_001", 
     name = "Get existing post", 
     description="test", 
-    request = RequestModel(
-        method=HttpMethod.GET, url = "https://jsonplaceholder.typicode.com/posts/1", 
-        headers={}, query_params={}, 
-        body=None, timeout=5,
-                        ),
+    request=RequestModel(
+                    method=HttpMethod.GET,
+                    environment="jsonplaceholder",
+                    endpoint="/posts/1",
+                    headers={},
+                    query_params={},
+                    body=None,
+                    timeout=5,
+                ),
     expected_response=ExpectedResponse(
         status_code=200, 
         headers={"Content-Type": "application/json; charset=utf-8"}, 
