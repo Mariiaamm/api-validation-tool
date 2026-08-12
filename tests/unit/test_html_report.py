@@ -3,7 +3,7 @@ from app.infra.reports.html_report import HtmlReportGenerator
 
 def test_generate_html_report(tmp_path, report):
     generator = HtmlReportGenerator()
-    output = tmp_path / report.html
+    output = tmp_path / "report.html"
 
     generator.generate(
         report, 
@@ -11,7 +11,7 @@ def test_generate_html_report(tmp_path, report):
     )
 
     assert output.exists()
-    html = output.read_text()
+    html = output.read_text(encoding="utf-8")
 
-    assert "API Validation HTML report" in html
+    assert "API Validation Report" in html
     assert report.test_name in html

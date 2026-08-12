@@ -23,6 +23,7 @@ The project demonstrates clean architecture principles, automated testing practi
 - Custom exception handling
 - Domain-specific error reporting
 - Report Service
+- Environment Service
 
 ## Architecture
 
@@ -41,6 +42,13 @@ The application follows a layered architecture:
 - Requests
 - Pytest
 - Logging module
+
+## Installation 
+
+git clone https://github.com/Mariiaamm/api-validation-tool.git
+cd api-validation-tool
+python -m venv .venv
+pip install -r requirements.txt
 
 ## Testing
 

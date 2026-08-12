@@ -8,8 +8,15 @@ from app.validators.json_validator import JsonValidator
 from app.validators.permission_validator import PermissionsValidator
 from app.validators.response_time_validator import ResponseTimeValidator
 from app.validators.status_validator import StatusCodeValidator
+from app.application.services.report_service import ReportService
 
 from app.infra.http.methods import HttpMethod
+
+"""Test HTML report"""
+@pytest.fixture
+def report(test_result):
+    service = ReportService()
+    return service.create_report(test_result)
 
 """Test Result for report"""
 @pytest.fixture
